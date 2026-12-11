@@ -9,6 +9,8 @@ const crypto = require('node:crypto');
 const PORT = +process.env.PORT || 3000;
 const DATA = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const PUB = path.join(__dirname, 'public');
+// Adresse publique utilisée dans les QR codes (ex. https://www.exemple.com) ; sinon l'adresse du navigateur.
+const PUBLIC_URL = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
 const CAT_L = { crois: 'Croisiériste', etap: 'Étapiste', presse: 'Presse', coord: 'Coordination', orga: 'Organisation', acc: 'Accompagnant', benev: 'Bénévole', parrain: 'Parrainage', invite: 'Invité' };
 const CATS = Object.keys(CAT_L);
 const ETAPES = ['', '1', '2', 'v'];
@@ -107,7 +109,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/manifest.webmanifest') return file(res, 'manifest.webmanifest');
 
     // --- API ---
-    if (p === '/api/people' && M === 'GET') return send(res, 200, { version: db.version, next: db.next, people: withTokens(), seen: Object.fromEntries(db.people.map(x => [x.id, checkins.filter(c => c.pid === x.id).length])) });
+    if (p === '/api/people' && M === 'GET') return send(res, 200, { base: PUBLIC_URL, version: db.version, next: db.next, people: withTokens(), seen: Object.fromEntries(db.people.map(x => [x.id, checkins.filter(c => c.pid === x.id).length])) });
     if (p === '/api/people' && M === 'PUT') {
       const b = await body(req);
       if (b.version !== db.version) return send(res, 409, { error: 'conflit', version: db.version });

@@ -81,7 +81,7 @@ function badgeHTML(p,flat){
       <svg class="w" viewBox="0 0 320 149.6"><path d="M0 8 C40 0 80 14 120 7 S200 0 240 7 S300 13 320 5 V149.6 H0Z" fill="${c.c}"/></svg>
       <div class="lab">${esc(label(p))}</div>
       <div class="meta"><div class="d">${dates(p)}</div><div class="v">Saint-Louis · Podor · Dagana · Richard-Toll</div></div>
-      <div class="qr">${p.t?`<img alt="" src="${qrURL(location.origin+'/v/'+p.t)}">`:''}</div>
+      <div class="qr">${p.t?`<img alt="" src="${qrURL((window.QR_BASE||location.origin)+'/v/'+p.t)}">`:''}</div>
       <div class="id">N° RSF26-${pad(p.id)}</div>
     </div></div>`;
 }

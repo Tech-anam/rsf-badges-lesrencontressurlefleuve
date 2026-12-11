@@ -38,6 +38,9 @@ Sans réseau, il continue de vérifier les badges et met les passages en attente
 6. Donnez un domaine en **https** (Coolify s'occupe du certificat). La caméra du téléphone ne fonctionne qu'en https.
 7. *Deploy*. Le contrôle de santé est sur `/healthz`.
 
+Variable à mettre aussi :
+   - `PUBLIC_URL` : l'adresse exacte du site, ici `https://invitations.lesrencontressurlefleuve.com`. Les QR codes pointent toujours vers elle, même si l'admin est ouvert depuis une autre adresse.
+
 Variables facultatives : `PORT` (3000 par défaut), `DATA_DIR` (`/data` dans l'image Docker).
 
 ### À ne pas faire après l'impression

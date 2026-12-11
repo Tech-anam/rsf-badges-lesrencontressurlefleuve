@@ -186,7 +186,7 @@ async function api(url,opt){const r=await fetch(url,{headers:{'Content-Type':'ap
 function setSync(t,bad){const el=$('#sync');el.textContent=t;el.dataset.bad=bad?1:''}
 async function load(keepCur){
   const j=await api('/api/people');
-  S.people=j.people;S.version=j.version;S.next=j.next;S.seen=j.seen||{};
+  if(j.base)window.QR_BASE=j.base;S.people=j.people;S.version=j.version;S.next=j.next;S.seen=j.seen||{};
   const ids=new Set(S.people.map(p=>p.id));
   if(!loaded){S.sel=Array.isArray(ui.sel)?ui.sel.filter(i=>ids.has(i)):S.people.map(p=>p.id);if(!S.sel.length&&!ui.sel)S.sel=S.people.map(p=>p.id);S.cur=ids.has(ui.cur)?ui.cur:S.people[0]?.id;loaded=true}
   else{S.sel=S.sel.filter(i=>ids.has(i));if(!ids.has(S.cur)&&!keepCur)S.cur=S.people[0]?.id}
