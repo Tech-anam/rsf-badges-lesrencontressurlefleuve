@@ -173,9 +173,8 @@ function show(r,{offline,recorded,manual}={}){
   else if(r.status==='unknown'){kind='warn';title='À vérifier';sub='Badge inconnu de la liste hors ligne (ajouté récemment ?). Vérifiez quand le réseau revient.'}
   else if(r.status==='revoked'){kind='ko';title='Badge désactivé';sub='Refusé : badge désactivé par l\'organisation.'}
   else{
-    const here=h.find(x=>isToday(x.at)&&x.place===place()),other=h.find(x=>isToday(x.at)&&x.place!==place());
-    if(here){kind='warn';title='Déjà passé ici';sub=`Valide · déjà pointé à ${hm(here.at)} · ${here.place}`}
-    else sub=(mode==='in'?(offline?'Passage gardé, envoi au retour du réseau':'Passage enregistré · '+place()):'Badge valide (vérification seule)')+(other?` · avant : ${hm(other.at)} ${other.place}`:'');
+    // Un badge valide s'affiche toujours en vert, même s'il a déjà été scanné.
+    sub=mode==='in'?(offline?'Passage gardé, envoi au retour du réseau':'Passage enregistré · '+place()):'Badge valide (vérification seule)';
   }
   const c=p&&(CAT[p.c]||CATS[0]);
   $('#res').className='res on '+kind;
