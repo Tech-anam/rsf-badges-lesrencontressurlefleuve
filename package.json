@@ -1,0 +1,9 @@
+{
+  "name": "rsf2026-badges",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Badges et contrôle d'accès · Les Rencontres sur le Fleuve 2026",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

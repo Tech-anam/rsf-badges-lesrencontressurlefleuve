@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badges · Rencontres sur le Fleuve 2026</title>
+
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/badge.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1d3a">
+<style>
+/* VOICE  occasion, festif mais soigné : un outil de travail pour l'équipe d'accueil
+   IDEA   le badge imprimé du festival : un petit billet de croisière à porter autour du cou
+   PICTURE le badge lui-même, grand, avec le Bou El Mogdad au coucher du soleil sur le fleuve
+   COLOUR nuit du fleuve #0b1d3a, ciel orangé #f3b27a, une couleur franche par catégorie
+   TYPE   Fraunces (titre, catégories) + Sora (noms, interface)
+   LAYOUT bandeau fleuve ; liste à gauche, badge et fiche à droite ; sur téléphone : badge, puis liste */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0b1d3a,#e8eef5);--mute:light-dark(#5b6878,#9fb0c2);--line:light-dark(#dfe5ec,#1f3346);--panel:light-dark(#f7f9fb,#101f2e);--river:#0b1d3a;--sun:#f3b27a;--acc:#e8590c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.top{background:linear-gradient(180deg,#0b1d3a 0%,#173f66 70%,#24577f 100%);color:#fff;padding:22px max(4vw,16px) 0;position:relative}
+.top h1{font:600 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.top h1 i{font-weight:500}
+.top p{margin:6px 0 0;color:#c9d8e8;font-size:14px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer;min-height:36px;font-size:14px}
+.chip b{font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:#fff;color:#0b1d3a}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #ffffff80}
+.wave{display:block;width:100%;height:22px}
+.wave path{fill:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px max(4vw,16px) 14px}
+.bar .sp{flex:1 1 10px}
+.in{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.in:focus,.btn:focus-visible,.chip:focus-visible{outline:3px solid #f3b27a;outline-offset:1px}
+#q{flex:1 1 200px;max-width:300px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.main{background:#e8590c;border-color:#e8590c;color:#fff}
+.btn.main:hover{background:#cc4b07}
+.btn.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+label.ck{display:inline-flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+input[type=checkbox]{width:18px;height:18px;accent-color:#e8590c}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding:0 max(4vw,16px) 40px;align-items:start}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lh,.row{display:grid;grid-template-columns:30px minmax(0,1.2fr) minmax(0,1fr) 128px;gap:10px;align-items:center;padding:8px 14px}
+.lh{background:var(--panel);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);cursor:pointer;min-height:52px}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--panel)}
+.row.on{background:light-dark(#fff3e8,#2a1d12)}
+.nm{font-weight:600;line-height:1.25}
+.nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fn{color:var(--mute);font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg{display:inline-flex;gap:7px;align-items:center;font-size:13px;white-space:nowrap}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+aside{position:sticky;top:12px;display:grid;gap:16px}
+.stage{background:radial-gradient(120% 90% at 50% 0%,light-dark(#eef4f9,#14273a),transparent 70%);border:1px solid var(--line);border-radius:16px;padding:22px 0;display:grid;place-items:center;overflow:hidden}
+.zoom{zoom:1.32}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;background:var(--panel)}
+.card h2{font:600 20px/1.1 Fraunces,Georgia,serif;margin:0}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fl{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.fl .in{color:var(--ink);width:100%}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin:0}
+details.more summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px}
+/* ------- impression directe (fichier ouvert dans un navigateur) ------- */
+#print{display:none}
+.sheet{position:relative;width:210mm;height:297mm;page-break-after:always;break-after:page;overflow:hidden}
+.sheet.one{width:80mm;height:127mm}
+.sheet .badge{position:absolute;box-shadow:none}
+.mk{position:absolute;background:#777}
+@media print{body>*:not(#print){display:none!important}#print{display:block}body{background:#fff}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b1d3a;color:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #0004;z-index:20;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:#f3b27a;font-weight:600;cursor:pointer;min-height:36px}
+.prog{height:6px;border-radius:3px;background:#ffffff33;width:140px;overflow:hidden}
+.prog i{display:block;height:100%;background:#f3b27a;width:0}
+#stageOff{position:fixed;left:-200mm;top:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:10px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.links a.hi{background:#f3b27a;color:#0b1d3a;border-color:#f3b27a}
+.links a:hover{border-color:#fff}
+.chip.stat{cursor:default;background:none;border-color:#7fe0a0aa}
+#sync{font-size:13px;color:var(--mute);white-space:nowrap}
+#sync[data-bad="1"]{color:#c1121f;font-weight:600}
+.ok{color:#2b8a3e;font-weight:600}.ko{color:#c1121f;font-weight:600}
+.row.rv .nm{text-decoration:line-through;text-decoration-color:#c1121f88}
+.stage{position:relative}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);border:4px solid #c1121f;color:#c1121f;background:#fffffff0;font:800 22px/1 Sora,sans-serif;padding:10px 16px;border-radius:8px}
+.lnk{font-size:14px;color:inherit}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px}.zoom{zoom:1.1}.lh,.row{grid-template-columns:30px minmax(0,1fr) 118px}.lh .c3,.row .fn{display:none}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.zoom{zoom:1.15}.lh,.row{grid-template-columns:30px minmax(0,1fr) auto}}
+@media(max-width:420px){.zoom{zoom:.95}.f2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.stage .badge{animation:rise .5s ease-out}@keyframes rise{from{transform:translateY(8px) rotate(-1deg);opacity:.4}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav"><h1>Badges · Les Rencontres <i>sur le Fleuve</i> 2026</h1>
+  <nav class="links"><a class="hi" href="/scan">Scanner les badges</a><a href="/api/checkins.csv">Passages (CSV)</a></nav></div>
+  <p>11ᵉ édition · 12 → 18 décembre · à bord du Bou El Mogdad · Saint-Louis, Podor, Dagana, Richard-Toll</p>
+  <div class="cats" id="cats"></div>
+  <svg class="wave" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C150 0 300 22 450 11 S750 0 900 10 S1100 22 1200 8 V22 H0Z"/></svg>
+</header>
+<div class="bar">
+  <input id="q" class="in" type="search" placeholder="Rechercher un nom, une fonction…" aria-label="Rechercher">
+  <button class="btn" id="add">+ Ajouter</button>
+  <label class="btn" for="file" style="display:inline-flex;align-items:center">Importer Excel / CSV</label>
+  <input id="file" type="file" accept=".xlsx,.xls,.csv" hidden>
+  <span id="sync">Chargement…</span><span class="sp"></span>
+  <select id="lay" class="in" aria-label="Mise en page">
+    <option value="a4">A4 · 4 badges par page</option>
+    <option value="one">1 badge par page (80 × 127 mm)</option>
+  </select>
+  <label class="ck"><input type="checkbox" id="marks" checked> Traits de coupe</label>
+  <button class="btn dk" id="prt">Imprimer</button>
+  <button class="btn main" id="pdf">Exporter le PDF</button>
+</div>
+<main>
+  <section>
+    <div class="list" id="list"></div>
+  </section>
+  <aside>
+    <div class="stage"><div class="zoom" id="prev"></div></div>
+    <form class="card" id="form" autocomplete="off">
+      <h2 id="ftitle">Fiche du participant</h2>
+      <div class="f2">
+        <label class="fl">Prénom<input class="in" id="fp"></label>
+        <label class="fl">Nom<input class="in" id="fn"></label>
+      </div>
+      <label class="fl">Fonction / structure<input class="in" id="ff"></label>
+      <div class="f2">
+        <label class="fl">Catégorie<select class="in" id="fc"></select></label>
+        <label class="fl">Séjour<select class="in" id="fe">
+          <option value="">Toute la croisière</option>
+          <option value="1">Étape 1 · 12–15 déc.</option>
+          <option value="2">Étape 2 · 15–18 déc.</option>
+          <option value="v">Ville étape</option>
+        </select></label>
+      </div>
+      <label class="fl">Mention sur le bandeau (facultatif, remplace la catégorie)<input class="in" id="fm" placeholder="ex. Coordinatrice générale"></label>
+      <label class="ck"><input type="checkbox" id="frv"> Badge désactivé (perdu, remplacé, annulé) : refusé au scan</label>
+      <div class="acts">
+        <button type="button" class="btn" id="dup">Dupliquer</button>
+        <button type="button" class="btn" id="del">Supprimer</button>
+        <a class="btn" id="vlink" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Page de vérification</a>
+      </div>
+      <p class="note">Le QR code ouvre la page de vérification du badge. Il est signé : un faux badge ou un badge désactivé est refusé au scan. Les modifications sont enregistrées sur le serveur.</p>
+      <details class="more"><summary>Repartir de la liste Dispatching d'origine</summary>
+        <p class="note">Remplace la liste actuelle par les 84 inscrits du fichier Dispatching RSF 2026. Les badges déjà imprimés de la liste d'origine restent valides ; ceux ajoutés depuis ne le sont plus.</p>
+        <button type="button" class="btn" id="reset">Recharger la liste d'origine</button>
+      </details>
+    </form>
+  </aside>
+</main>
+<div id="print"></div>
+<div id="stageOff" aria-hidden="true"></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><span class="prog" id="prog" hidden><i></i></span><button id="tbtn" hidden>Annuler</button></div>
+
+<script src="/vendor/qrcode.js"></script>
+<script src="/vendor/html2canvas.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js"></script>
+<script src="/vendor/xlsx.full.min.js"></script>
+<script src="/assets/common.js"></script>
+<script>
+{
+const SKEY='rsf26-admin-ui';
+let S={people:[],version:0,next:1,sel:[],cur:null,seen:{}};
+let ui={};try{ui=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
+let filt='',q='',undo=null,loaded=false;
+const saveUI=()=>{try{localStorage.setItem(SKEY,JSON.stringify({sel:S.sel,cur:S.cur,lay:$('#lay').value,marks:$('#marks').checked}))}catch(e){}};
+const cur=()=>S.people.find(p=>p.id===S.cur);
+
+/* ---- synchronisation avec le serveur ---- */
+let timer=null,busy=false,again=false;
+async function api(url,opt){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opt});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||r.status);e.status=r.status;e.body=j;throw e}return j}
+function setSync(t,bad){const el=$('#sync');el.textContent=t;el.dataset.bad=bad?1:''}
+async function load(keepCur){
+  const j=await api('/api/people');
+  S.people=j.people;S.version=j.version;S.next=j.next;S.seen=j.seen||{};
+  const ids=new Set(S.people.map(p=>p.id));
+  if(!loaded){S.sel=Array.isArray(ui.sel)?ui.sel.filter(i=>ids.has(i)):S.people.map(p=>p.id);if(!S.sel.length&&!ui.sel)S.sel=S.people.map(p=>p.id);S.cur=ids.has(ui.cur)?ui.cur:S.people[0]?.id;loaded=true}
+  else{S.sel=S.sel.filter(i=>ids.has(i));if(!ids.has(S.cur)&&!keepCur)S.cur=S.people[0]?.id}
+  setSync('Enregistré');render();
+}
+function queue(now){clearTimeout(timer);setSync('Modifications en attente…');timer=setTimeout(()=>{timer=null;push()},now?0:700)}
+async function push(){
+  if(busy){again=true;return}
+  busy=true;setSync('Enregistrement…');
+  const before=S.next;
+  try{
+    const j=await api('/api/people',{method:'PUT',body:JSON.stringify({version:S.version,people:S.people})});
+    const newIds=j.people.filter(p=>p.id>=before).map(p=>p.id);
+    const wasNew=S.cur===0;
+    S.people=j.people;S.version=j.version;S.next=j.next;
+    S.sel=S.sel.filter(i=>i!==0).concat(newIds.filter(i=>!S.sel.includes(i)));
+    if(wasNew&&newIds.length)S.cur=newIds[0];
+    setSync('Enregistré');render(true);
+  }catch(e){
+    if(e.status===409){await load();toast('La liste a été modifiée sur un autre appareil : elle vient d\'être rechargée.')}
+    else setSync('Hors ligne : modifications non enregistrées',1);
+  }finally{busy=false;if(again){again=false;queue(true)}}
+}
+addEventListener('online',()=>{if($('#sync').dataset.bad)queue(true)});
+
+function shown(){
+  const t=q.trim().toLowerCase();
+  return S.people.filter(p=>(!filt||(filt==='rv'?p.rv:p.c===filt))&&(!t||[p.p,p.n,p.f,label(p),'n° '+pad(p.id)].join(' ').toLowerCase().includes(t)));
+}
+function renderCats(){
+  const n=k=>S.people.filter(p=>p.c===k).length,seen=S.people.filter(p=>S.seen[p.id]).length,rv=S.people.filter(p=>p.rv).length;
+  $('#cats').innerHTML=`<button class="chip" data-k="" aria-pressed="${!filt}"><b>${S.people.length}</b> participants</button>`+
+    CATS.filter(c=>n(c.k)||filt===c.k).map(c=>`<button class="chip" data-k="${c.k}" aria-pressed="${filt===c.k}"><span class="dot" style="background:${c.c}"></span>${c.l} <b>${n(c.k)}</b></button>`).join('')+
+    (rv?`<button class="chip" data-k="rv" aria-pressed="${filt==='rv'}">Désactivés <b>${rv}</b></button>`:'')+
+    `<span class="chip stat"><b>${seen}</b> déjà pointé${seen>1?"s":""}</span>`;
+}
+function renderList(){
+  const L=shown(),sel=new Set(S.sel),all=L.length&&L.every(p=>sel.has(p.id));
+  $('#list').innerHTML=`<div class="lh"><input type="checkbox" id="all" aria-label="Tout cocher" ${all?'checked':''}><span>Participant · ${L.filter(p=>sel.has(p.id)).length}/${L.length} cochés</span><span class="c3">Fonction / structure</span><span>Catégorie</span></div>`+
+   (L.length?L.map(p=>{const c=CAT[p.c]||CATS[0],v=S.seen[p.id]||0;return `<div class="row${p.id===S.cur?' on':''}${p.rv?' rv':''}" data-id="${p.id}"><input type="checkbox" data-ck="${p.id}" aria-label="Imprimer ce badge" ${sel.has(p.id)?'checked':''}><div class="nm">${esc(p.p)} ${esc((p.n||'').toUpperCase())||'<em>Sans nom</em>'}<small>N° ${p.id?pad(p.id):'…'}${p.e==='1'?' · étape 1':p.e==='2'?' · étape 2':''}${v?` · <span class="ok">${v} passage${v>1?'s':''}</span>`:''}${p.rv?' · <span class="ko">désactivé</span>':''}</small></div><div class="fn">${esc(p.f)}</div><span class="tg"><span class="dot" style="background:${c.c}"></span>${esc(label(p))}</span></div>`}).join(''):`<div class="empty">${loaded?'Aucun participant ne correspond.':'Chargement de la liste…'}</div>`);
+  const k=S.sel.length;$('#pdf').textContent=k?`Exporter le PDF · ${k} badge${k>1?'s':''}`:'Exporter le PDF';$('#pdf').disabled=!k;$('#prt').disabled=!k;
+}
+function renderPrev(force){
+  const p=cur();
+  $('#prev').innerHTML=p?badgeHTML(p)+(p.rv?'<div class="stamp">Badge désactivé</div>':''):'<p class="note" style="padding:40px">Aucun participant sélectionné.</p>';
+  fit($('#prev'));
+  $('#form').style.display=p?'':'none';
+  if(p&&(force||!document.activeElement?.closest?.('#form'))){
+    $('#fp').value=p.p;$('#fn').value=p.n;$('#ff').value=p.f;$('#fc').value=p.c;$('#fe').value=p.e||'';$('#fm').value=p.m||'';$('#frv').checked=!!p.rv;
+  }
+  if(p){$('#ftitle').textContent=p.id?`Fiche N° ${pad(p.id)}`:'Nouveau participant';const v=$('#vlink');v.hidden=!p.t;if(p.t){v.href='/v/'+p.t}}
+}
+const render=f=>{renderCats();renderList();renderPrev(f);saveUI()};
+
+/* ---- notifications ---- */
+let tt;
+function toast(msg,canUndo){
+  $('#tmsg').textContent=msg;$('#tbtn').hidden=!canUndo;$('#prog').hidden=true;$('#toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,canUndo?8000:5000);
+}
+const snap=()=>JSON.parse(JSON.stringify(S.people));
+$('#tbtn').onclick=()=>{if(undo){S.people=undo;undo=null;render(true);queue(true);toast('Modification annulée')}};
+
+/* ---- évènements ---- */
+$('#fc').innerHTML=CATS.map(c=>`<option value="${c.k}">${c.l}</option>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b)return;filt=b.dataset.k===filt?'':b.dataset.k;renderCats();renderList()});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderList()});
+$('#list').addEventListener('click',e=>{
+  if(e.target.id==='all'){const ids=shown().map(p=>p.id),set=new Set(S.sel);ids.forEach(i=>e.target.checked?set.add(i):set.delete(i));S.sel=[...set];renderList();saveUI();return}
+  const ck=e.target.dataset?.ck;
+  if(ck){const id=+ck,set=new Set(S.sel);e.target.checked?set.add(id):set.delete(id);S.sel=S.people.filter(p=>set.has(p.id)).map(p=>p.id);renderList();saveUI();return}
+  const r=e.target.closest('.row');if(r){S.cur=+r.dataset.id;renderList();renderPrev(true);saveUI();if(innerWidth<760)$('#prev').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+const bind=(id,k,ev='input')=>$(id).addEventListener(ev,e=>{const p=cur();if(!p)return;p[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;renderCats();renderList();renderPrev();queue()});
+bind('#fp','p');bind('#fn','n');bind('#ff','f');bind('#fc','c');bind('#fe','e');bind('#fm','m');bind('#frv','rv','change');
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#add').onclick=()=>{if(S.people.some(p=>p.id===0))return;S.people.unshift({id:0,p:'',n:'',f:'',c:CAT[filt]?filt:'crois',m:'',e:'',rv:false});S.cur=0;q='';$('#q').value='';render(true);queue(true);$('#fp').focus()};
+$('#dup').onclick=()=>{const p=cur();if(!p||!p.id)return;const i=S.people.indexOf(p);S.people.splice(i+1,0,{...p,id:0,t:undefined});S.cur=0;render(true);queue(true);toast('Badge dupliqué')};
+$('#del').onclick=()=>{const p=cur();if(!p)return;undo=snap();const i=S.people.indexOf(p);S.people.splice(i,1);S.sel=S.sel.filter(x=>x!==p.id);S.cur=(S.people[i]||S.people[i-1])?.id;render(true);queue(true);toast(`${p.p} ${p.n} supprimé : son badge n'est plus valide`,true)};
+$('#reset').onclick=async()=>{if($('#reset').dataset.c!=='1'){$('#reset').dataset.c='1';$('#reset').textContent='Confirmer : tout remplacer';return}
+  try{await api('/api/reset',{method:'POST'});loaded=false;ui={};await load();toast('Liste d\'origine rechargée')}catch(e){toast('Impossible de recharger la liste')}};
+
+/* ---- import Excel / CSV ---- */
+const etapeOf=e=>/premi|1/i.test(e)?'1':/deux|2/i.test(e)?'2':/ville|team/i.test(e)?'v':'';
+const catOf=s=>{s=(s||'').toLowerCase();return /crois/.test(s)?'crois':/[ée]tap/.test(s)?'etap':/presse|journal|m[ée]dia/.test(s)?'presse':/coord/.test(s)?'coord':/orga/.test(s)?'orga':/accomp/.test(s)?'acc':/b[ée]n[ée]v/.test(s)?'benev':/parrain|marraine/.test(s)?'parrain':/invit/.test(s)?'invite':'crois'};
+function splitName(full){
+  const t=String(full).trim().split(/\s+/);if(t.length<2)return['',t[0]||''];
+  let k=t.length-1;while(k>1&&/^[A-ZÀ-Ý'-]{2,}$/.test(t[k-1])&&!/^(ME|PR|DR)$/.test(t[k-1]))k--;
+  return [t.slice(0,k).join(' '),t.slice(k).join(' ')];
+}
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    let rows=null,h=-1,cols;
+    for(const name of wb.SheetNames){
+      const R=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});
+      for(let i=0;i<Math.min(R.length,15);i++){const low=R[i].map(x=>String(x).trim().toLowerCase());if(low.includes('nom')){rows=R;h=i;cols=low;break}}
+      if(rows)break;
+    }
+    if(!rows)throw new Error('aucune colonne « Nom » trouvée.');
+    const ix=re=>cols.findIndex(c=>re.test(c));
+    const iN=cols.indexOf('nom'),iP=ix(/^pr[ée]nom/),iF=ix(/fonction|structure/),iC=ix(/cat[ée]gorie/),iE=ix(/formule|[ée]tape|s[ée]jour/),iM=ix(/mention|badge|r[ôo]le/);
+    const add=[];
+    for(const r of rows.slice(h+1)){
+      const nm=String(r[iN]||'').trim();if(!nm)continue;
+      const [p,n]=iP>=0?[String(r[iP]).trim(),nm]:splitName(nm);
+      const key=(p+' '+n).toLowerCase().replace(/\s+/g,' ').trim();
+      if(S.people.some(x=>(x.p+' '+x.n).toLowerCase().replace(/\s+/g,' ').trim()===key))continue;
+      add.push({id:0,p,n,f:iF>=0?String(r[iF]).trim():'',c:catOf(iC>=0?r[iC]:''),m:iM>=0?String(r[iM]).trim():'',e:iE>=0?etapeOf(String(r[iE])):'',rv:false});
+    }
+    if(!add.length)return toast(`Aucun nouveau nom dans ${f.name} : tout le monde est déjà dans la liste.`);
+    undo=snap();S.people=S.people.concat(add);render(true);queue(true);
+    toast(`${add.length} nouveaux participants ajoutés depuis ${f.name} (les noms déjà présents sont ignorés)`,true);
+  }catch(err){toast('Import impossible : '+(err.message||err))}
+});
+
+/* ---- impression et PDF ---- */
+const W=80,H=127,A4=[210,297],COLS=2,ROWS=2;
+const ox=(A4[0]-COLS*W)/2,oy=(A4[1]-ROWS*H)/2;
+const selected=()=>S.people.filter(p=>p.id&&p.t&&S.sel.includes(p.id));
+function marksMM(){
+  const L=[],len=5,g=1.5;
+  for(let c=0;c<=COLS;c++){const x=ox+c*W;L.push([x,oy-g-len,x,oy-g],[x,oy+ROWS*H+g,x,oy+ROWS*H+g+len])}
+  for(let r=0;r<=ROWS;r++){const y=oy+r*H;L.push([ox-g-len,y,ox-g,y],[ox+COLS*W+g,y,ox+COLS*W+g+len,y])}
+  return L;
+}
+$('#lay').value=ui.lay||'a4';$('#marks').checked=ui.marks!==false;
+$('#lay').onchange=$('#marks').onchange=saveUI;
+$('#prt').onclick=()=>{
+  const list=selected(),one=$('#lay').value==='one',mk=$('#marks').checked;let h='';
+  if(one)h=list.map(p=>`<div class="sheet one"><div style="position:absolute;left:0;top:0">${badgeHTML(p,1)}</div></div>`).join('');
+  else for(let i=0;i<list.length;i+=4){
+    h+='<div class="sheet">'+list.slice(i,i+4).map((p,j)=>`<div style="position:absolute;left:${ox+(j%2)*W}mm;top:${oy+Math.floor(j/2)*H}mm">${badgeHTML(p,1)}</div>`).join('')+
+      (mk?marksMM().map(([x1,y1,x2,y2])=>`<i class="mk" style="left:${Math.min(x1,x2)}mm;top:${Math.min(y1,y2)}mm;width:${Math.max(.2,Math.abs(x2-x1))}mm;height:${Math.max(.2,Math.abs(y2-y1))}mm"></i>`).join(''):'')+'</div>';
+  }
+  const pr=document.getElementById('print');pr.innerHTML=h;
+  let st=document.getElementById('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.appendChild(st)}
+  st.textContent=`@page{size:${one?'80mm 127mm':'A4'};margin:0}`;
+  pr.style.display='block';fit(pr);pr.style.display='';
+  setTimeout(()=>window.print(),250);
+};
+async function buildPDF(){
+  const list=selected();if(!list.length)return;
+  const one=$('#lay').value==='one',mk=$('#marks').checked,btn=$('#pdf');
+  btn.disabled=true;$('#tbtn').hidden=true;$('#prog').hidden=false;$('#toast').hidden=false;clearTimeout(tt);
+  try{
+    await document.fonts.ready;
+    const {jsPDF}=window.jspdf;
+    const doc=one?new jsPDF({unit:'mm',format:[W,H],orientation:'portrait'}):new jsPDF({unit:'mm',format:'a4'});
+    const off=$('#stageOff');
+    for(let i=0;i<list.length;i++){
+      $('#tmsg').textContent=`Préparation du badge ${i+1} sur ${list.length}…`;$('#prog i').style.width=(i/list.length*100)+'%';
+      off.innerHTML=badgeHTML(list[i],1);fit(off);
+      await Promise.all([...off.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+      const cv=await html2canvas(off.firstElementChild,{scale:2.8,backgroundColor:'#ffffff',logging:false});
+      const img=cv.toDataURL('image/jpeg',.92);
+      if(one){if(i)doc.addPage([W,H],'portrait');doc.addImage(img,'JPEG',0,0,W,H)}
+      else{
+        const j=i%4;if(i&&!j)doc.addPage('a4','portrait');
+        doc.addImage(img,'JPEG',ox+(j%2)*W,oy+Math.floor(j/2)*H,W,H);
+        if(mk&&(j===3||i===list.length-1)){doc.setDrawColor(120);doc.setLineWidth(.2);marksMM().forEach(l=>doc.line(...l))}
+      }
+    }
+    off.innerHTML='';
+    doc.save(`badges-RSF2026-${one?'unitaires':'A4'}-${list.length}.pdf`);
+    toast(`PDF prêt : ${list.length} badges`);
+  }catch(e){toast('Erreur pendant la création du PDF : '+(e.message||e))}
+  finally{btn.disabled=false;$('#prog').hidden=true}
+}
+$('#pdf').onclick=buildPDF;
+
+render();
+load().catch(()=>{setSync('Serveur injoignable',1);$('#list').innerHTML='<div class="empty">Impossible de joindre le serveur. Vérifiez la connexion puis rechargez la page.</div>'});
+setInterval(()=>{if(!busy&&!timer&&document.visibilityState==='visible')api('/api/people').then(j=>{if(j.version!==S.version&&$('#sync').textContent==='Enregistré')load(true);else S.seen=j.seen||S.seen}).catch(()=>{})},30000);
+document.fonts?.ready.then(()=>renderPrev());
+}
+</script>
+</body>
+</html>

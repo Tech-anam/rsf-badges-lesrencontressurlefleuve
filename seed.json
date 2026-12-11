@@ -1,0 +1,758 @@
+[
+{
+"id": 1,
+"p": "Clémentine",
+"n": "Ndiaye",
+"f": "Amoureuse des lettres",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 2,
+"p": "Salamata",
+"n": "Diallo",
+"f": "Rfm et miss littérature",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 3,
+"p": "Fatimata",
+"n": "Diallo",
+"f": "Rfm Et Miss Littérature",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 4,
+"p": "Mouna",
+"n": "Lobe",
+"f": "Aya Consulting Responsable De Presse",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 5,
+"p": "Awa Seck",
+"n": "Moussor",
+"f": "Styliste",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 6,
+"p": "Ndongo",
+"n": "MBaye",
+"f": "Ecrivain",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 7,
+"p": "",
+"n": "Samb'Art",
+"f": "Artiste",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 8,
+"p": "Tidiane O.",
+"n": "Ba",
+"f": "Audiovisuel",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 9,
+"p": "Seyni",
+"n": "Seck",
+"f": "Editions Salamata",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 10,
+"p": "Cheikhou",
+"n": "Diakite",
+"f": "Editions Salamata",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 11,
+"p": "Ousmna",
+"n": "Cissokho",
+"f": "Groupe media sentu",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 12,
+"p": "Mamadou",
+"n": "Diallo",
+"f": "Editions Salamata",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 13,
+"p": "Moustapha",
+"n": "Guèye",
+"f": "Editions Salamata",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 14,
+"p": "Mouhamadou M.",
+"n": "Sy",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 15,
+"p": "Anna Ndao",
+"n": "Sow",
+"f": "Voyageuse curieuse",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 16,
+"p": "Mamewoury",
+"n": "Thioub",
+"f": "Realisatrice",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 17,
+"p": "",
+"n": "Simonito",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 18,
+"p": "Aminata",
+"n": "Dupuis",
+"f": "Ecrivain",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 19,
+"p": "Elhadji Ibrahima",
+"n": "Boye",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 20,
+"p": "Amina",
+"n": "Seck",
+"f": "Salon du livre feminin de dakar",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 21,
+"p": "Line",
+"n": "Lisik",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 22,
+"p": "Marie",
+"n": "France",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 23,
+"p": "Adja",
+"n": "Cisse",
+"f": "Diourbel",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 24,
+"p": "Aminata",
+"n": "",
+"f": "Spark doc",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 25,
+"p": "Anna Ngaye",
+"n": "Ly",
+"f": "Ecrivain",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 26,
+"p": "Rahmatou Seck",
+"n": "Samb",
+"f": "Marraine d’édition",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 27,
+"p": "Barka",
+"n": "Sarr",
+"f": "Mécène",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 28,
+"p": "Amadou",
+"n": "Dieng",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 29,
+"p": "Me Oulimata",
+"n": "FAYE",
+"f": "Mécène",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 30,
+"p": "Mariama Nianto",
+"n": "Sy",
+"f": "Ecrivain",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 31,
+"p": "Mamadou",
+"n": "Diallo",
+"f": "Ecrivain",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 32,
+"p": "Pape",
+"n": "Toure",
+"f": "Mécène",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 33,
+"p": "",
+"n": "Lapolice",
+"f": "Epouse pape toure",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 34,
+"p": "Bolo",
+"n": "Diaw",
+"f": "Realisateur Quotidien En-Relief et Clairinfos",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 35,
+"p": "Adja",
+"n": "Sarr",
+"f": "Epouse Alain Ducourneau",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 36,
+"p": "Atacha",
+"n": "Coulibaly",
+"f": "Slameuse",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 37,
+"p": "Thiané Laye",
+"n": "Fall",
+"f": "Artiste",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 38,
+"p": "Serigne Mmamadou",
+"n": "Ndao",
+"f": "Epoux Thiané Laye Fall",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 39,
+"p": "Gacirah",
+"n": "DIAGNE",
+"f": "Association Kaay Fecc 1",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 40,
+"p": "Pape Ngagne",
+"n": "Pouye",
+"f": "Association Kaay Fecc 2",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 41,
+"p": "Hardo Papa",
+"n": "Salif",
+"f": "Association Kaay Fecc 3",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 42,
+"p": "Ibrahima Niassy",
+"n": "Pisco",
+"f": "Association Kaay Fecc 4",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 43,
+"p": "Papa Abdoulaye",
+"n": "fAYE",
+"f": "Association Kaay Fecc 5",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 44,
+"p": "Oumar w.",
+"n": "ndongo",
+"f": "Le Soleil",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 45,
+"p": "Assita",
+"n": "Sidibe",
+"f": "Délégation ivoirienne",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 46,
+"p": "Kouakou Konan",
+"n": "Marcelin",
+"f": "ECRIVAIN – Délégation ivoirienne",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 47,
+"p": "Sofia",
+"n": "Lo",
+"f": "Bénévole croisière 1",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 48,
+"p": "Awa",
+"n": "Ndiaye",
+"f": "Bénévole croisière 2",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 49,
+"p": "Marieme",
+"n": "Samba",
+"f": "Chef de bord bateau",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 50,
+"p": "Mamadou",
+"n": "Samb",
+"f": "Panels discussions bord",
+"c": "crois",
+"m": "",
+"e": ""
+},
+{
+"id": 51,
+"p": "Sokhna",
+"n": "BENGA",
+"f": "Coordonnatrice Générale",
+"c": "coord",
+"m": "Coordinatrice générale",
+"e": ""
+},
+{
+"id": 52,
+"p": "Professeur M. Lamine",
+"n": "Diawara",
+"f": "Colloque debat discussions",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 53,
+"p": "Ndèye Fatou",
+"n": "SENE",
+"f": "Epouse Professeur Diawara",
+"c": "crois",
+"m": "",
+"e": "1"
+},
+{
+"id": 54,
+"p": "Lamine",
+"n": "Mbaye",
+"f": "Colloque debat discussions",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 55,
+"p": "Dethie",
+"n": "Dieye",
+"f": "Secretariat administratif",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 56,
+"p": "Tessa",
+"n": "Mbengue",
+"f": "Ahra log",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 57,
+"p": "Yaga",
+"n": "Mbengue",
+"f": "Ahra log",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 58,
+"p": "Ndeye Seynabou",
+"n": "Ngom",
+"f": "Ahra log",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 59,
+"p": "Seydi",
+"n": "Sow",
+"f": "Parrain d'édition",
+"c": "parrain",
+"m": "Parrain",
+"e": "1"
+},
+{
+"id": 60,
+"p": "Rahmatou",
+"n": "Samb",
+"f": "Marraine d'édition",
+"c": "parrain",
+"m": "Marraine",
+"e": "2"
+},
+{
+"id": 61,
+"p": "Baye Mballo",
+"n": "Kebe",
+"f": "Parrain d'édition",
+"c": "parrain",
+"m": "Parrain",
+"e": "2"
+},
+{
+"id": 62,
+"p": "Mamadou Euma",
+"n": "HANNE",
+"f": "Cité verte et passerelles artistiques",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 63,
+"p": "Alain",
+"n": "Ducourneau",
+"f": "COM audiovisuel",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 64,
+"p": "Abou",
+"n": "Tall",
+"f": "COM Audiovisuel",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 65,
+"p": "Alice",
+"n": "Sambou",
+"f": "Passerelles",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 66,
+"p": "Marc Assane",
+"n": "Ngom",
+"f": "Benevole",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 67,
+"p": "Khadim",
+"n": "Niang",
+"f": "Comité local Saint-louis",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 68,
+"p": "Yaya",
+"n": "Kambou",
+"f": "Comité local Saint-louis",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 69,
+"p": "Younoussa",
+"n": "Diop",
+"f": "Comité local Saint-louis",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 70,
+"p": "Denis",
+"n": "Ndiaye",
+"f": "Directeur général Oxyzone",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 71,
+"p": "Adama",
+"n": "Diallo",
+"f": "Voyageur curieux",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 72,
+"p": "Djibo Leity",
+"n": "Dieng",
+"f": "Team Organisation",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 73,
+"p": "Omar",
+"n": "Dabo",
+"f": "Maitre de Cérémonie",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 74,
+"p": "Assane",
+"n": "Bodian",
+"f": "Direction des arts",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 75,
+"p": "Aicha",
+"n": "Gning",
+"f": "COM Presse",
+"c": "etap",
+"m": "",
+"e": "2"
+},
+{
+"id": 76,
+"p": "Melissa",
+"n": "",
+"f": "Koumpa vita",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 77,
+"p": "Cire",
+"n": "Cisse",
+"f": "Direction des arts",
+"c": "etap",
+"m": "",
+"e": "1"
+},
+{
+"id": 78,
+"p": "Pr Ousmane",
+"n": "Kante",
+"f": "Débats discussions",
+"c": "etap",
+"m": "",
+"e": "v"
+},
+{
+"id": 79,
+"p": "Siby Papa Alioune Badara",
+"n": "Magueye",
+"f": "Etudiant SL",
+"c": "benev",
+"m": "",
+"e": "v"
+},
+{
+"id": 80,
+"p": "Sedikhe",
+"n": "SEYE",
+"f": "Etudiant SL",
+"c": "benev",
+"m": "",
+"e": "v"
+},
+{
+"id": 81,
+"p": "Mame Boly",
+"n": "NIANG",
+"f": "Etudiant SL",
+"c": "benev",
+"m": "",
+"e": "v"
+},
+{
+"id": 82,
+"p": "Mame Fatou",
+"n": "SARR",
+"f": "Etidiante",
+"c": "benev",
+"m": "",
+"e": "v"
+},
+{
+"id": 83,
+"p": "Rokhaya",
+"n": "Niang",
+"f": "Comédienne",
+"c": "crois",
+"m": "",
+"e": "2"
+},
+{
+"id": 84,
+"p": "Aminata Yacine",
+"n": "Sané",
+"f": "Comédienne",
+"c": "crois",
+"m": "",
+"e": "2"
+}
+]

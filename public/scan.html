@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scanner · Rencontres sur le Fleuve 2026</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Écran de contrôle : toujours sombre, comme un viseur ; résultats en grands aplats de couleur */
+:root{color-scheme:dark;--bg:#07111c;--ink:#eef3f8;--mute:#9fb0c2;--line:#22374c;--panel:#0f1f30}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Sora,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:#0b1d3a;border-bottom:1px solid var(--line)}
+header h1{font:italic 600 21px/1 Fraunces,Georgia,serif;margin:0;flex:1 1 auto;white-space:nowrap}
+header h1 a{color:inherit;text-decoration:none}
+.net{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);white-space:nowrap}
+.net i{width:10px;height:10px;border-radius:50%;background:#2fb344}
+.net.off i{background:#f08c00}
+.sel{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;flex:1 1 200px;max-width:320px}
+.view{position:relative;background:#000;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;left:50%;top:46%;width:min(64vw,64vh,340px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 100vmax #0007;pointer-events:none}
+.frame::before{content:"";position:absolute;inset:-3px;border-radius:24px;border:3px solid #f3b27a;-webkit-mask:linear-gradient(#000 0 0) top/100% 22% no-repeat,linear-gradient(#000 0 0) bottom/100% 22% no-repeat;mask:linear-gradient(#000 0 0) top/100% 22% no-repeat,linear-gradient(#000 0 0) bottom/100% 22% no-repeat}
+.hint{position:absolute;left:0;right:0;top:calc(46% + min(32vw,32vh,170px) + 18px);text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000;padding:0 16px}
+.start{position:absolute;inset:0;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(90% 70% at 50% 100%,#24577f,#0b1d3a 70%)}
+.start[hidden]{display:none}
+.start h2{font:600 30px/1.1 Fraunces,Georgia,serif;margin:0}
+.start p{margin:0;color:#c9d8e8;max-width:36ch}
+.big{border:0;border-radius:14px;padding:16px 24px;min-height:56px;font-weight:700;font-size:18px;background:#f3b27a;color:#0b1d3a;cursor:pointer}
+.big:focus-visible,.sel:focus,.tb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.res{position:absolute;left:0;right:0;bottom:0;padding:20px max(18px,env(safe-area-inset-left,0px)) 22px;color:#fff;transform:translateY(105%);transition:transform .18s ease-out;cursor:pointer;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0006}
+.res.on{transform:none}
+.res.ok{background:#2b8a3e}.res.warn{background:#d9480f}.res.ko{background:#c1121f}
+.res .h{display:flex;align-items:center;gap:12px;font:800 26px/1.1 Sora,sans-serif}
+.res .h svg{width:40px;height:40px;flex:none}
+.res .p{font:500 19px/1.2 Sora,sans-serif;margin-top:12px;opacity:.95}
+.res .n{font:800 clamp(28px,8vw,40px)/1.05 Sora,sans-serif;overflow-wrap:anywhere}
+.res .c{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#ffffff26;border-radius:999px;padding:5px 12px 5px 6px;font-weight:600}
+.res .c i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.res .s{margin-top:10px;font-size:15px;opacity:.95}
+.res .tag{display:inline-block;margin-left:6px;background:#0003;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:#0b1d3a;border-top:1px solid var(--line)}
+.tb button{border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:52px;padding:6px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.2}
+.tb button[aria-pressed=true]{background:#f3b27a;color:#0b1d3a;border-color:#f3b27a}
+.tb small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.panel{position:fixed;inset:0;background:var(--bg);z-index:5;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.panel[hidden]{display:none}
+.ph{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px;background:#0b1d3a}
+.ph h2{flex:1;margin:0;font:600 21px/1 Fraunces,Georgia,serif}
+.ph button{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.panel .sel{max-width:none;margin:12px 14px}
+.lst{overflow:auto;padding:0 14px 30px}
+.it{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px;cursor:pointer}
+.it i{width:14px;height:14px;border-radius:50%}
+.it b{display:block}
+.it small{color:var(--mute);font-size:13px}
+.it time{color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+.it .ok{color:#69db7c}.it .ko{color:#ff8787}.it .warn{color:#ffa94d}
+.empty{color:var(--mute);padding:30px 4px;text-align:center}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:0 14px 6px;color:var(--mute);font-size:14px}
+.stats b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.res{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/admin">Contrôle des badges</a></h1>
+  <span class="net" id="net"><i></i><span>En ligne</span></span>
+  <select class="sel" id="place" aria-label="Point de contrôle"></select>
+</header>
+<div class="view" id="view">
+  <video id="video" playsinline muted></video>
+  <div class="frame"></div>
+  <div class="hint" id="hint">Placez le QR code du badge dans le cadre</div>
+  <div class="res" id="res" role="status" aria-live="assertive"></div>
+  <div class="start" id="start">
+    <h2>Scanner les badges</h2>
+    <p>Choisissez le point de contrôle en haut, puis lancez la caméra. Les passages sont enregistrés même sans réseau et envoyés dès le retour de la connexion.</p>
+    <button class="big" id="go">Démarrer la caméra</button>
+    <p id="err" style="color:#ffc9c9"></p>
+  </div>
+</div>
+<nav class="tb">
+  <button id="mode" aria-pressed="true">Pointage<small>enregistre le passage</small></button>
+  <button id="find">Chercher<small>sans badge</small></button>
+  <button id="log">Historique<small id="cnt">0 aujourd'hui</small></button>
+</nav>
+
+<div class="panel" id="pfind" hidden>
+  <div class="ph"><h2>Chercher un participant</h2><button data-close>Fermer</button></div>
+  <input class="sel" id="fq" type="search" placeholder="Nom, prénom ou numéro" aria-label="Chercher">
+  <div class="lst" id="flist"></div>
+</div>
+<div class="panel" id="plog" hidden>
+  <div class="ph"><h2>Derniers contrôles</h2><button data-close>Fermer</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="lst" id="llist"></div>
+</div>
+
+<script src="/vendor/jsQR.js"></script>
+<script src="/assets/common.js"></script>
+<script>
+{
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+try{localStorage.setItem('rsf26-staff','1')}catch(e){}
+const DEV=LS.get('rsf26-dev',null)||(()=>{const d='app-'+Math.random().toString(36).slice(2,8);LS.set('rsf26-dev',d);return d})();
+let cache=LS.get('rsf26-offline',{at:0,people:[]});
+let queue=LS.get('rsf26-queue',[]);
+let log=LS.get('rsf26-log',[]);
+let mode=LS.get('rsf26-mode','in');
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const dkDay=ms=>new Date(ms).toLocaleDateString('fr-FR',{timeZone:'Africa/Dakar'});
+const isToday=ms=>dkDay(ms)===dkDay(Date.now());
+const hm=ms=>new Date(ms).toLocaleTimeString('fr-FR',{timeZone:'Africa/Dakar',hour:'2-digit',minute:'2-digit'});
+
+/* ---- point de contrôle ---- */
+$('#place').innerHTML=PLACES.map(p=>`<option>${esc(p)}</option>`).join('');
+{const pl=localStorage.getItem('rsf26-place');if(pl&&PLACES.includes(pl))$('#place').value=pl}
+$('#place').onchange=()=>{try{localStorage.setItem('rsf26-place',$('#place').value)}catch(e){};renderCount()};
+const place=()=>$('#place').value;
+
+/* ---- réseau, file d'attente, cache hors ligne ---- */
+let online=navigator.onLine;
+function net(){const n=$('#net');n.classList.toggle('off',!online);n.lastElementChild.textContent=online?(queue.length?`En ligne · ${queue.length} à envoyer`:'En ligne'):`Hors ligne${queue.length?` · ${queue.length} en attente`:''}`}
+async function req(url,opt={},ms=4500){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,{...opt,signal:ac.signal,headers:{'Content-Type':'application/json'}});if(!r.ok&&r.status>=500)throw new Error(r.status);online=true;return await r.json()}
+  catch(e){online=false;throw e}finally{clearTimeout(t);net()}
+}
+async function refreshCache(){try{const j=await req('/api/offline',{},10000);cache=j;LS.set('rsf26-offline',j)}catch(e){}}
+let flushing=false;
+async function flush(){
+  if(flushing||!queue.length)return;flushing=true;
+  try{while(queue.length){await req('/api/checkin',{method:'POST',body:JSON.stringify(queue[0])});queue.shift();LS.set('rsf26-queue',queue)}}catch(e){}
+  flushing=false;net();
+}
+addEventListener('online',()=>{online=true;flush();refreshCache()});
+addEventListener('offline',()=>{online=false;net()});
+setInterval(()=>{flush();if(Date.now()-(cache.at||0)>120000)refreshCache()},20000);
+
+function local(token){
+  const p=cache.people.find(x=>x.t===token);
+  if(!p)return {status:/^RSF26-\d+-[\w-]{12}$/.test(token)?'unknown':'invalid'};
+  const h=log.filter(l=>l.token===token&&l.rec).map(l=>({at:l.at,place:l.place}));
+  if(p.last)h.push(p.last);h.sort((a,b)=>b.at-a.at);
+  return {status:p.rv?'revoked':'valid',person:p,history:h};
+}
+
+/* ---- son et vibration ---- */
+let ac=null;
+function beep(kind){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const tones=kind==='ok'?[[880,.12]]:kind==='warn'?[[660,.1],[660,.1]]:[[220,.45]];let t=ac.currentTime;
+    for(const [f,d] of tones){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=kind==='ko'?'square':'sine';g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.06}}catch(e){}
+  try{navigator.vibrate?.(kind==='ok'?60:kind==='warn'?[80,60,80]:[250,100,250])}catch(e){}
+}
+
+/* ---- affichage du résultat ---- */
+const IC={ok:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffffff33"/><path d="M11 21l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ warn:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffffff33"/><path d="M20 10v13" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="30" r="2.6" fill="#fff"/></svg>',
+ ko:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffffff33"/><path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'};
+let hideT;
+function show(r,{offline,recorded,manual}={}){
+  const p=r.person,h=(r.history||[]).filter(x=>!recorded||true);
+  let kind='ok',title='Valide',sub='';
+  if(r.status==='invalid'){kind='ko';title='Badge non reconnu';sub='Ce QR code n\'est pas un badge des Rencontres 2026.'}
+  else if(r.status==='old'){kind='ko';title='Ancien format de badge';sub='Badge imprimé avant la mise en service : à réimprimer.'}
+  else if(r.status==='deleted'){kind='ko';title='Badge annulé';sub='Participant retiré de la liste.'}
+  else if(r.status==='unknown'){kind='warn';title='À vérifier';sub='Badge inconnu de la liste hors ligne (ajouté récemment ?). Vérifiez quand le réseau revient.'}
+  else if(r.status==='revoked'){kind='ko';title='Badge désactivé';sub='Refusé : badge désactivé par l\'organisation.'}
+  else{
+    const here=h.find(x=>isToday(x.at)&&x.place===place()),other=h.find(x=>isToday(x.at)&&x.place!==place());
+    if(here){kind='warn';title='Déjà passé ici';sub=`Valide · déjà pointé à ${hm(here.at)} · ${here.place}`}
+    else sub=(mode==='in'?(offline?'Passage gardé, envoi au retour du réseau':'Passage enregistré · '+place()):'Badge valide (vérification seule)')+(other?` · avant : ${hm(other.at)} ${other.place}`:'');
+  }
+  const c=p&&(CAT[p.c]||CATS[0]);
+  $('#res').className='res on '+kind;
+  $('#res').innerHTML=`<div class="h">${IC[kind]}<span>${esc(title)}${offline?'<span class="tag">hors ligne</span>':''}${manual?'<span class="tag">recherche</span>':''}</span></div>`+
+    (p?`${p.p?`<div class="p">${esc(p.p)}</div>`:''}<div class="n">${esc((p.n||'').toUpperCase())}</div><span class="c"><i style="background:${c.c}"></i>${esc(label(p))} · ${etapeTxt(p.e)}</span>`:'')+
+    `<div class="s">${esc(sub)}</div>`;
+  beep(kind);
+  clearTimeout(hideT);hideT=setTimeout(hide,kind==='ok'?3500:7000);
+  log.unshift({at:Date.now(),token:r.token||'',kind,title,name:p?`${p.p} ${(p.n||'').toUpperCase()}`.trim():'—',cat:p?.c||'',place:place(),rec:!!recorded&&r.status==='valid'});
+  log=log.slice(0,300);LS.set('rsf26-log',log);renderCount();
+}
+function hide(){$('#res').classList.remove('on')}
+$('#res').onclick=hide;
+function renderCount(){const n=log.filter(l=>l.rec&&isToday(l.at)&&l.place===place()).length;$('#cnt').textContent=`${n} pointé${n>1?'s':''} ici aujourd'hui`}
+
+/* ---- traitement d'un scan ---- */
+let last='',lastAt=0,working=false;
+const extract=raw=>{const m=/RSF26-\d{1,6}-[A-Za-z0-9_-]{12}/.exec(raw||'');return m?m[0]:null};
+async function handle(token,raw,manual){
+  if(!token){const old=/RSF2026-\d+/.test(raw||'');if(raw===last&&Date.now()-lastAt<4000)return;last=raw;lastAt=Date.now();return show({status:old?'old':'invalid'})}
+  if(token===last&&Date.now()-lastAt<15000&&!manual)return;
+  if(working)return;working=true;last=token;lastAt=Date.now();
+  try{
+    if(mode==='in'){
+      const body={token,place:place(),at:Date.now(),cid:uid(),dev:DEV};
+      try{const r=await req('/api/checkin',{method:'POST',body:JSON.stringify(body)});r.token=token;show(r,{recorded:r.recorded,manual});
+        const cp=cache.people.find(x=>x.t===token);if(cp&&r.recorded)cp.last={at:body.at,place:body.place};}
+      catch(e){const r=local(token);r.token=token;const dupL=(r.history||[]).some(x=>x.place===body.place&&body.at-x.at<30*60e3);if((r.status==='valid'&&!dupL)||r.status==='unknown'){queue.push(body);LS.set('rsf26-queue',queue);net()}show(r,{offline:true,recorded:r.status==='valid'&&!dupL,manual})}
+    }else{
+      try{const r=await req('/api/verify/'+encodeURIComponent(token));r.token=token;show(r,{manual})}
+      catch(e){const r=local(token);r.token=token;show(r,{offline:true,manual})}
+    }
+  }finally{working=false}
+}
+
+/* ---- caméra ---- */
+const video=$('#video'),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
+let detector=null;
+async function start(){
+  $('#err').textContent='';
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  if(!navigator.mediaDevices?.getUserMedia){$('#err').textContent='La caméra n\'est pas accessible : ouvrez cette page en https (adresse sécurisée) dans Chrome ou Safari.';return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    video.srcObject=st;await video.play();
+  }catch(e){$('#err').textContent='Caméra refusée ou indisponible. Autorisez la caméra pour ce site dans les réglages du navigateur, puis réessayez.';return}
+  try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))detector=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+  $('#start').hidden=true;loop();
+}
+async function loop(){
+  if(video.readyState>=2&&!document.hidden){
+    try{
+      let raw=null;
+      if(detector){const r=await detector.detect(video);raw=r[0]?.rawValue||null}
+      else{const vw=video.videoWidth,vh=video.videoHeight,s=Math.min(1,720/Math.max(vw,vh));cv.width=vw*s|0;cv.height=vh*s|0;g.drawImage(video,0,0,cv.width,cv.height);
+        const r=jsQR(g.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});raw=r?.data||null}
+      if(raw)await handle(extract(raw),raw);
+    }catch(e){}
+  }
+  setTimeout(loop,detector?120:180);
+}
+$('#go').onclick=start;
+
+/* ---- mode, recherche, historique ---- */
+function renderMode(){const b=$('#mode');b.setAttribute('aria-pressed',mode==='in');b.innerHTML=mode==='in'?'Pointage<small>enregistre le passage</small>':'Vérification<small>sans enregistrer</small>'}
+$('#mode').onclick=()=>{mode=mode==='in'?'check':'in';LS.set('rsf26-mode',mode);renderMode()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.panel').hidden=true);
+function renderFind(){
+  const t=$('#fq').value.trim().toLowerCase();
+  const L=cache.people.filter(p=>!t||[p.p,p.n,'rsf26-'+pad(p.id),pad(p.id),label(p)].join(' ').toLowerCase().includes(t)).slice(0,80);
+  $('#flist').innerHTML=L.length?L.map(p=>`<button class="it" data-t="${esc(p.t)}"><i style="background:${(CAT[p.c]||CATS[0]).c}"></i><span><b>${esc(p.p)} ${esc((p.n||'').toUpperCase())}</b><small>N° ${pad(p.id)} · ${esc(label(p))}${p.rv?' · désactivé':''}</small></span><time>${p.last&&isToday(p.last.at)?'pointé '+hm(p.last.at):''}</time></button>`).join(''):`<div class="empty">${cache.people.length?'Aucun résultat.':'Liste pas encore chargée : connectez-vous au réseau une première fois.'}</div>`;
+}
+$('#find').onclick=async()=>{$('#pfind').hidden=false;renderFind();$('#fq').focus();if(online){await refreshCache();renderFind()}};
+$('#fq').oninput=renderFind;
+$('#flist').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('#pfind').hidden=true;handle(b.dataset.t,'',true)};
+$('#log').onclick=()=>{
+  const today=log.filter(l=>isToday(l.at));
+  $('#stats').innerHTML=`<span><b>${today.filter(l=>l.rec).length}</b> pointés aujourd'hui</span><span><b>${today.filter(l=>l.kind==='ko').length}</b> refusés</span><span><b>${queue.length}</b> en attente d'envoi</span>`;
+  $('#llist').innerHTML=log.length?log.slice(0,150).map(l=>`<div class="it" style="cursor:default"><i style="background:${CAT[l.cat]?.c||'#5b6878'}"></i><span><b>${esc(l.name)}</b><small class="${l.kind}">${esc(l.title)}</small><small> · ${esc(l.place)}</small></span><time>${hhmm(l.at)}</time></div>`).join(''):'<div class="empty">Aucun scan pour l\'instant.</div>';
+  $('#plog').hidden=false;
+};
+
+renderMode();renderCount();net();refreshCache();flush();
+}
+</script>
+</body>
+</html>
